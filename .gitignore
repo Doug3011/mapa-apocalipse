@@ -1,0 +1,5 @@
+# Fica só no computador do mestre (tem os segredos em texto puro)
+locais-mestre.json
+_progresso.md
+ferramentas/
+node_modules/

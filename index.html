@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apocalipse — mapa da cidade</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="vignette"></div>
+<div class="title">Apocalipse<small>mapa da cidade</small></div>
+<div id="buscaBox"><input id="busca" placeholder="🔎 Buscar local" autocomplete="off"><div id="resultados" hidden></div></div>
+<div id="controles">
+  <button class="cbtn" id="zin" title="Aproximar">＋</button>
+  <button class="cbtn" id="zout" title="Afastar">－</button>
+  <button class="cbtn" id="zfit" title="Ver a cidade inteira">⤢</button>
+  <div class="sep"></div>
+  <button class="cbtn txt" id="b3d" title="Vista inclinada com relevo (pode pesar em PC fraco)">3D</button>
+  <button class="cbtn on" id="bdestr" title="Mostrar/esconder carros, entulho e crateras (desligue se ficar pesado)">💥</button>
+  <button class="cbtn on" id="bruas" title="Mostrar/esconder nomes de ruas e bairros">🏷️</button>
+  <button class="cbtn" id="blegenda" title="Legenda">ℹ️</button>
+</div>
+<div id="legend" hidden></div>
+<div id="scale"><span id="scaleTxt">1 km</span><div class="bar" id="scaleBar" style="width:100px"></div></div>
+<div id="status">carregando…</div>
+<div id="tip"></div>
+<div id="card" hidden></div>
+<script src="config.js"></script>
+<script src="cidade.js"></script>
+<script>
+(function(){
+"use strict";
+// Lê a lista de locais revelados. Primeiro tenta direto no GitHub (mais rápido),
+// e cai para o arquivo do site se a API falhar ou estourar o limite.
+const C=window.MAPA_CONFIG||{};
+if(/\.github\.io$/.test(location.hostname)){C.owner=location.hostname.split(".")[0];const seg=location.pathname.split("/").filter(Boolean)[0];if(seg&&!/\.html$/.test(seg))C.repo=seg;}
+const API="https://api.github.com/repos/"+C.owner+"/"+C.repo+"/contents/revelados.json?ref="+(C.branch||"main");
+let atual="",tick=0,apiBloqueadaAte=0,ultimaOk=0;
+const st=document.getElementById("status");
+async function ler(){
+  let txt=null;
+  if(C.owner&&tick%3===0&&Date.now()>apiBloqueadaAte&&location.protocol!=="file:"&&!/^(localhost|127\.)/.test(location.hostname)){
+    try{const r=await fetch(API,{headers:{Accept:"application/vnd.github.raw"},cache:"no-store"});
+      if(r.ok)txt=await r.text();
+      const rest=+r.headers.get("x-ratelimit-remaining"),reset=+r.headers.get("x-ratelimit-reset");
+      if(!r.ok||rest<3)apiBloqueadaAte=(reset?reset*1000:Date.now()+3600e3);
+    }catch(e){}}
+  if(txt===null){try{const r=await fetch("revelados.json?t="+Date.now(),{cache:"no-store"});if(r.ok)txt=await r.text();}catch(e){}}
+  tick++;
+  if(txt===null){st.textContent="sem conexão — tentando de novo";return;}
+  let j;try{j=JSON.parse(txt);}catch(e){return;}
+  // nunca volta para uma versão mais velha (as duas fontes podem estar defasadas)
+  if(j.atualizado&&atual&&j.atualizado<atual)return;
+  const nova=(j.atualizado||"")!==atual;atual=j.atualizado||atual;ultimaOk=Date.now();
+  if(nova)Mapa.setLocais((j.locais||[]).map(l=>({id:l.id,n:l.n,e:l.e,x:l.x,y:l.y,d:l.d,c:l.c,cat:l.cat})));
+  st.textContent=(j.locais||[]).length+" locais conhecidos · atualiza sozinho";
+}
+ler();setInterval(ler,30000);
+})();
+</script>
+</body>
+</html>

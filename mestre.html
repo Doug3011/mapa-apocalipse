@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Apocalipse — mapa (mestre)</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+#painel{position:fixed;left:14px;top:66px;bottom:62px;width:330px;background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);z-index:11;overflow:hidden}
+#painel header{padding:10px 12px;border-bottom:1px solid #2a1c36;display:flex;align-items:center;gap:8px}
+#painel header b{flex:1;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+#pub{font-size:11px;padding:6px 12px;border-bottom:1px solid #2a1c36;color:var(--muted)}
+#pub.ok{color:#8fe0a0}#pub.err{color:#ff8f9a}#pub.wait{color:#ffd38a}
+#lista{flex:1;overflow-y:auto;padding:4px 0}
+#lista h5{margin:10px 12px 4px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.item{display:flex;align-items:center;gap:8px;padding:4px 12px;font-size:13px}
+.item:hover{background:#24182f}
+.item .nm{flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item.off .nm{color:#9a8aa8}
+.sw2{position:relative;width:34px;height:18px;flex:none}
+.sw2 input{opacity:0;width:0;height:0}
+.sw2 span{position:absolute;inset:0;border-radius:10px;background:#3a2a46;cursor:pointer;transition:.15s}
+.sw2 span:before{content:"";position:absolute;width:14px;height:14px;left:2px;top:2px;border-radius:50%;background:#bba8cc;transition:.15s}
+.sw2 input:checked+span{background:#2f8a4a}.sw2 input:checked+span:before{transform:translateX(16px);background:#fff}
+.pbtns{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-top:1px solid #2a1c36}
+.btn{flex:1 1 auto;padding:7px 9px;border-radius:7px;border:1px solid #3a2c52;background:#241a34;color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.btn:hover{background:#2f2244;border-color:#6b4c96}.btn.pri{background:linear-gradient(90deg,#6a1838,#4a1a80);border-color:#d07aa0}
+.btn.danger{border-color:#7a1f2a;background:#3a1219}
+#editor,#config{padding:10px 12px;border-top:1px solid #2a1c36;font-size:12px;max-height:55%;overflow-y:auto}
+#editor label,#config label{display:block;color:var(--muted);margin:6px 0 2px}
+#editor input,#editor textarea,#config input{width:100%;background:#120c1c;color:var(--text);border:1px solid #3d2d58;border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
+#editor textarea{height:80px;resize:vertical}
+.r2{display:flex;gap:6px}.r2>*{flex:1}
+#config p{margin:6px 0;color:var(--muted);line-height:1.4}
+#login{position:fixed;inset:0;z-index:60;background:rgba(6,2,10,.85);display:flex;align-items:center;justify-content:center}
+#login form{width:min(360px,92vw);background:#1b1226;border:1px solid #8a3c70;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 30px rgba(192,40,80,.35)}
+#login h2{margin:0;font-size:16px;letter-spacing:.15em;text-transform:uppercase}
+#login input{padding:10px;border-radius:8px;border:1px solid #4a3058;background:#120c1c;color:var(--text);font:inherit;font-size:15px}
+#login .err{color:#ff8f9a;font-size:13px;min-height:1em}
+#toast{position:fixed;left:50%;bottom:54px;transform:translateX(-50%);background:#2a1a3e;border:1px solid #8a4fd0;padding:8px 14px;border-radius:8px;font-size:13px;display:none;z-index:70}
+#buscaBox{width:330px}
+#card{left:360px}
+#scale{left:360px}
+</style>
+</head>
+<body>
+<svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="vignette"></div>
+<div class="title">Apocalipse<small>mapa do mestre</small></div>
+<div id="buscaBox"><input id="busca" placeholder="🔎 Buscar local (todos)" autocomplete="off"><div id="resultados" hidden></div></div>
+<div id="controles">
+  <button class="cbtn" id="zin" title="Aproximar">＋</button>
+  <button class="cbtn" id="zout" title="Afastar">－</button>
+  <button class="cbtn" id="zfit" title="Ver a cidade inteira">⤢</button>
+  <div class="sep"></div>
+  <button class="cbtn txt" id="b3d" title="Vista inclinada com relevo">3D</button>
+  <button class="cbtn on" id="bdestr" title="Carros, entulho e crateras">💥</button>
+  <button class="cbtn on" id="bruas" title="Nomes de ruas e bairros">🏷️</button>
+  <button class="cbtn" id="blegenda" title="Legenda">ℹ️</button>
+</div>
+<div id="legend" hidden></div>
+<div id="painel" hidden>
+  <header><b>Locais</b><button class="btn" id="bConfig" style="flex:none">⚙️ Configurar</button></header>
+  <div id="pub">…</div>
+  <div id="lista"></div>
+  <div id="editor" hidden></div>
+  <div id="config" hidden></div>
+  <div class="pbtns">
+    <button class="btn" id="bBase">🏕️ Colocar base dos jogadores</button>
+    <button class="btn" id="bNovo">➕ Novo local</button>
+  </div>
+</div>
+<div id="scale"><span id="scaleTxt">1 km</span><div class="bar" id="scaleBar" style="width:100px"></div></div>
+<div id="tip"></div>
+<div id="card" hidden></div>
+<div id="toast"></div>
+<div id="login"><form id="fLogin" autocomplete="off">
+  <h2>🔒 Mapa do mestre</h2>
+  <input type="password" id="senha" placeholder="Senha do mestre" autofocus>
+  <button class="btn pri" type="submit" id="bEntrar">Entrar</button>
+  <div class="err" id="loginErr"></div>
+  <button class="btn" type="button" id="bBackup" style="font-size:11px">Esqueci a senha: abrir o backup (texto puro) com uma senha nova</button>
+  <input type="file" id="fBackup" accept=".json,application/json" hidden>
+</form></div>
+<script src="config.js"></script>
+<script src="cripto.js"></script>
+<script src="cidade.js"></script>
+<script src="mestre.js"></script>
+</body>
+</html>

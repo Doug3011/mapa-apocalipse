@@ -1,0 +1,1015 @@
+{
+ "atualizado": "2026-12-09T05:27:57.137Z",
+ "locais": [
+  {
+   "id": "garagem",
+   "n": "Garagem da Lia",
+   "e": "🏠",
+   "x": 3525,
+   "y": 11250,
+   "d": "Garagem precária na ponta da saída da cidade, a uns 5 km do hospital.",
+   "c": "#4f8ff7",
+   "cat": "Lugares conhecidos"
+  },
+  {
+   "id": "penta0",
+   "n": "Santa Casa",
+   "e": "🏥",
+   "x": 15975,
+   "y": 6825,
+   "d": "Ponto de interesse no centro da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "penta1",
+   "n": "Rua 25 de Março",
+   "e": "🛍️",
+   "x": 17402,
+   "y": 7862,
+   "d": "Ponto de interesse no centro da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "penta2",
+   "n": "Terminal Bandeira",
+   "e": "🚌",
+   "x": 16875,
+   "y": 9225,
+   "d": "Ponto de interesse no centro da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "penta3",
+   "n": "Largo São Bento",
+   "e": "⛪",
+   "x": 15093,
+   "y": 9539,
+   "d": "Ponto de interesse no centro da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "penta4",
+   "n": "Theatro Municipal",
+   "e": "🎭",
+   "x": 14549,
+   "y": 7862,
+   "d": "Ponto de interesse no centro da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g0",
+   "n": "Mercado Bom Preço",
+   "e": "🛒",
+   "x": 12375,
+   "y": 6525,
+   "d": "Supermercado de bairro, aberto até tarde.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g1",
+   "n": "Bar do Tonhão",
+   "e": "🍺",
+   "x": 13725,
+   "y": 7425,
+   "d": "Boteco de esquina. Todo mundo ouve tudo.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g2",
+   "n": "Praça do Relógio",
+   "e": "🌳",
+   "x": 14625,
+   "y": 6075,
+   "d": "Praça com um relógio parado há anos.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g3",
+   "n": "Igreja de São Judas Tadeu",
+   "e": "⛪",
+   "x": 13275,
+   "y": 8325,
+   "d": "Igreja antiga. Os sinos às vezes tocam fora de hora.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g4",
+   "n": "Escola Estadual Prof.ª Amélia Rocha",
+   "e": "🏫",
+   "x": 12825,
+   "y": 4725,
+   "d": "Escola estadual, muros pichados.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g5",
+   "n": "Penhores Ouro & Prata",
+   "e": "💍",
+   "x": 14175,
+   "y": 10575,
+   "d": "Loja de penhores. O dono não faz perguntas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g6",
+   "n": "Lanchonete do Português",
+   "e": "🍔",
+   "x": 16875,
+   "y": 6975,
+   "d": "Pastel, caldo de cana e fofoca.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g7",
+   "n": "Edifício Itaguaçu",
+   "e": "🏢",
+   "x": 17325,
+   "y": 8775,
+   "d": "Prédio comercial, metade das salas vazias.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g8",
+   "n": "Estação Central (metrô)",
+   "e": "🚇",
+   "x": 12375,
+   "y": 8775,
+   "d": "Estação de metrô mais movimentada do centro.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g9",
+   "n": "Estação Vale Verde (metrô)",
+   "e": "🚇",
+   "x": 18675,
+   "y": 5175,
+   "d": "Estação de metrô.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g10",
+   "n": "Estação Docas (metrô)",
+   "e": "🚇",
+   "x": 23625,
+   "y": 8325,
+   "d": "Última estação antes da zona portuária. Quase ninguém desce aqui.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g11",
+   "n": "Bar Noite Eterna",
+   "e": "🍺",
+   "x": 18675,
+   "y": 7875,
+   "d": "Bar que nunca fecha.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g12",
+   "n": "Mercado Municipal Velho",
+   "e": "🛒",
+   "x": 16875,
+   "y": 11475,
+   "d": "Mercadão antigo, cheio de bancas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g13",
+   "n": "Praça das Pombas",
+   "e": "🌳",
+   "x": 19125,
+   "y": 9225,
+   "d": "Praça com chafariz seco.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g14",
+   "n": "Lanchonete 24h Estrela",
+   "e": "🍔",
+   "x": 11475,
+   "y": 9825,
+   "d": "Lanchonete 24h na entrada do centro.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g15",
+   "n": "Edifício Solar dos Ventos",
+   "e": "🏢",
+   "x": 14175,
+   "y": 5625,
+   "d": "Prédio residencial antigo.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g16",
+   "n": "Escola Municipal Recanto Feliz",
+   "e": "🏫",
+   "x": 18675,
+   "y": 12375,
+   "d": "Escola municipal.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g17",
+   "n": "Igreja Batista Nova Vida",
+   "e": "⛪",
+   "x": 17325,
+   "y": 12825,
+   "d": "Igreja de bairro.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g18",
+   "n": "Parque das Cerejeiras",
+   "e": "🌲",
+   "x": 17775,
+   "y": 4275,
+   "d": "O maior parque da cidade. À noite fica vazio.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g19",
+   "n": "Cemitério do Bom Descanso",
+   "e": "⚰️",
+   "x": 9075,
+   "y": 12000,
+   "d": "Cemitério antigo entre a vila e o centro.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g20",
+   "n": "Posto Estrada Real",
+   "e": "⛽",
+   "x": 7650,
+   "y": 10200,
+   "d": "Posto de gasolina na rodovia, meio caminho entre a vila e o centro.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g21",
+   "n": "Posto Avenida",
+   "e": "⛽",
+   "x": 14625,
+   "y": 11475,
+   "d": "Posto de gasolina.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g22",
+   "n": "Bar do Beco",
+   "e": "🍺",
+   "x": 15525,
+   "y": 12375,
+   "d": "Bar escondido num beco.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g23",
+   "n": "Lanchonete Sabor Mineiro",
+   "e": "🍔",
+   "x": 13275,
+   "y": 11925,
+   "d": "Pão de queijo e café coado.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g24",
+   "n": "Mercado Leste",
+   "e": "🛒",
+   "x": 22275,
+   "y": 5175,
+   "d": "Mercado do lado leste do rio.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g25",
+   "n": "Bar do Porto",
+   "e": "🍺",
+   "x": 23175,
+   "y": 10575,
+   "d": "Bar de estivadores.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g26",
+   "n": "Igreja N. Sra. dos Navegantes",
+   "e": "⛪",
+   "x": 22725,
+   "y": 12375,
+   "d": "Igreja perto do porto.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g27",
+   "n": "Penhores Relíquia",
+   "e": "💍",
+   "x": 21825,
+   "y": 8325,
+   "d": "Loja de penhores com objetos estranhos na vitrine.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g28",
+   "n": "Escola Técnica Naval",
+   "e": "🏫",
+   "x": 23175,
+   "y": 3825,
+   "d": "Escola técnica.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g29",
+   "n": "Mercadinho da Dona Cida",
+   "e": "🛒",
+   "x": 4350,
+   "y": 10500,
+   "d": "Mercadinho da vila. Fiado só pra conhecido.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g30",
+   "n": "Bar Esquina da Vila",
+   "e": "🍺",
+   "x": 4950,
+   "y": 11700,
+   "d": "Bar da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g31",
+   "n": "Igreja Assembleia da Vila",
+   "e": "⛪",
+   "x": 3900,
+   "y": 12000,
+   "d": "Igrejinha da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g32",
+   "n": "Escola Municipal da Vila",
+   "e": "🏫",
+   "x": 6150,
+   "y": 11475,
+   "d": "Escola da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g33",
+   "n": "Lanchonete do Zé",
+   "e": "🍔",
+   "x": 6450,
+   "y": 10425,
+   "d": "Lanchonete na beira da rodovia.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g34",
+   "n": "Campinho da Vila",
+   "e": "⚽",
+   "x": 4275,
+   "y": 12450,
+   "d": "Campo de terra batida.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g35",
+   "n": "Ferro-velho Sucata Boa",
+   "e": "🔧",
+   "x": 3825,
+   "y": 10350,
+   "d": "Ferro-velho perto da garagem.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g36",
+   "n": "Galpão 7",
+   "e": "🏭",
+   "x": 25575,
+   "y": 4575,
+   "d": "Galpão abandonado, portas soldadas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g37",
+   "n": "Galpão 12",
+   "e": "🏭",
+   "x": 26475,
+   "y": 9825,
+   "d": "Galpão abandonado.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g38",
+   "n": "Docas",
+   "e": "⚓",
+   "x": 27525,
+   "y": 7875,
+   "d": "Docas abandonadas. Moradores de rua se juntam em volta de fogueiras.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g39",
+   "n": "Abrigo improvisado",
+   "e": "⛺",
+   "x": 25725,
+   "y": 7725,
+   "d": "Barracos e lonas dos moradores de rua.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g40",
+   "n": "Bar do Marujo",
+   "e": "🍺",
+   "x": 24675,
+   "y": 11625,
+   "d": "Bar decadente do porto.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g41",
+   "n": "Antiga Alfândega",
+   "e": "🏚️",
+   "x": 25275,
+   "y": 12975,
+   "d": "Prédio da alfândega, abandonado.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g42",
+   "n": "Padaria Jardim",
+   "e": "🥐",
+   "x": 12975,
+   "y": 3825,
+   "d": "Padaria do bairro bonito.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g43",
+   "n": "Academia Corpo Forte",
+   "e": "🏋️",
+   "x": 14775,
+   "y": 4275,
+   "d": "Academia.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g44",
+   "n": "Residencial Bela Vista",
+   "e": "🏢",
+   "x": 11925,
+   "y": 3975,
+   "d": "Condomínio de prédios.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g45",
+   "n": "Estação Jardim (metrô)",
+   "e": "🚇",
+   "x": 13875,
+   "y": 3375,
+   "d": "Estação de metrô do Jardim das Acácias.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g46",
+   "n": "8º DP – Jardim das Acácias",
+   "e": "🚓",
+   "x": 12375,
+   "y": 5625,
+   "d": "Delegacia do bairro nobre. Atende rápido quem tem sobrenome.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g47",
+   "n": "12º DP – Zona Leste",
+   "e": "🚓",
+   "x": 22275,
+   "y": 10575,
+   "d": "Delegacia do lado leste do rio. Sempre com falta de viatura.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g48",
+   "n": "21º DP – Zona Sul",
+   "e": "🚓",
+   "x": 12825,
+   "y": 12825,
+   "d": "Delegacia da zona sul.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g49",
+   "n": "Posto Policial do Porto",
+   "e": "🚓",
+   "x": 25125,
+   "y": 5925,
+   "d": "Posto policial quase abandonado. Os policiais evitam a área à noite.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g50",
+   "n": "Hospital Municipal Zona Norte",
+   "e": "🏥",
+   "x": 19125,
+   "y": 3825,
+   "d": "Hospital público, pronto-socorro sempre lotado.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g51",
+   "n": "Pronto-Socorro Leste",
+   "e": "🏥",
+   "x": 22725,
+   "y": 5625,
+   "d": "Pronto-socorro do lado leste do rio.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g52",
+   "n": "Hospital Regional Sul",
+   "e": "🏥",
+   "x": 17775,
+   "y": 14175,
+   "d": "Hospital da zona sul.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "g53",
+   "n": "UPA da Vila",
+   "e": "🏥",
+   "x": 5775,
+   "y": 12375,
+   "d": "Unidade de pronto atendimento da Vila Esperança.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s69",
+   "n": "Farmácia Saúde Já",
+   "e": "💊",
+   "x": 16875,
+   "y": 5175,
+   "d": "Farmácia 24h.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s70",
+   "n": "Drogaria Vida",
+   "e": "💊",
+   "x": 20025,
+   "y": 11925,
+   "d": "Drogaria de esquina.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s71",
+   "n": "Padaria Pão Dourado",
+   "e": "🥐",
+   "x": 20475,
+   "y": 12825,
+   "d": "Pão quente às 6h e às 17h.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s72",
+   "n": "Loja de Roupas Vitrine",
+   "e": "👕",
+   "x": 16425,
+   "y": 7425,
+   "d": "Roupas e calçados.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s73",
+   "n": "Eletrônicos do Chico",
+   "e": "📱",
+   "x": 15525,
+   "y": 8775,
+   "d": "Conserta celular, vende fone, não pergunta de onde veio.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s74",
+   "n": "Livraria Página Virada",
+   "e": "📚",
+   "x": 17775,
+   "y": 5175,
+   "d": "Livros novos e usados. Tem uma seção de ocultismo no fundo.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s75",
+   "n": "Açougue Boi Gordo",
+   "e": "🥩",
+   "x": 20475,
+   "y": 9675,
+   "d": "Açougue.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s76",
+   "n": "Floricultura Jardim Secreto",
+   "e": "💐",
+   "x": 16425,
+   "y": 6075,
+   "d": "Flores, vasos e coroas de velório.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s77",
+   "n": "Barbearia Navalha de Ouro",
+   "e": "💈",
+   "x": 11925,
+   "y": 10575,
+   "d": "Barbearia antiga.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s78",
+   "n": "Pet Shop Patas",
+   "e": "🐾",
+   "x": 15525,
+   "y": 7425,
+   "d": "Pet shop.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s79",
+   "n": "Sorveteria Polar",
+   "e": "🍦",
+   "x": 13725,
+   "y": 13275,
+   "d": "Sorveteria.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s80",
+   "n": "Pizzaria Forno a Lenha",
+   "e": "🍕",
+   "x": 18225,
+   "y": 7425,
+   "d": "Pizzaria que entrega até de madrugada.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s81",
+   "n": "Banco Popular",
+   "e": "🏦",
+   "x": 16425,
+   "y": 11925,
+   "d": "Agência bancária com caixa eletrônico 24h.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s82",
+   "n": "Agência dos Correios",
+   "e": "📮",
+   "x": 23175,
+   "y": 9225,
+   "d": "Correios.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s83",
+   "n": "Cine Lumière",
+   "e": "🎬",
+   "x": 18675,
+   "y": 6075,
+   "d": "Cinema de rua, um dos últimos da cidade.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s84",
+   "n": "Hotel Avenida",
+   "e": "🏨",
+   "x": 18675,
+   "y": 6975,
+   "d": "Hotel barato, paga por noite, sem perguntas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s85",
+   "n": "Shopping Galeria Leste",
+   "e": "🛍️",
+   "x": 15525,
+   "y": 10125,
+   "d": "Shopping pequeno, metade das lojas fechadas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s86",
+   "n": "Lavanderia Bolha",
+   "e": "🧺",
+   "x": 15525,
+   "y": 4725,
+   "d": "Lavanderia self-service.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s87",
+   "n": "Ótica Visão Clara",
+   "e": "👓",
+   "x": 16875,
+   "y": 3825,
+   "d": "Ótica.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s88",
+   "n": "Estúdio de Tatuagem Tinta Preta",
+   "e": "🖋️",
+   "x": 20475,
+   "y": 8325,
+   "d": "Tatuagem e piercing.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s89",
+   "n": "Brechó da Vó",
+   "e": "👗",
+   "x": 15075,
+   "y": 12825,
+   "d": "Brechó com roupas e objetos antigos.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s90",
+   "n": "Loja de Discos Vinil & Cia",
+   "e": "💿",
+   "x": 18225,
+   "y": 9225,
+   "d": "Discos de vinil e fitas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s91",
+   "n": "Lan House Game Over",
+   "e": "🎮",
+   "x": 16425,
+   "y": 9225,
+   "d": "Lan house e impressão.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s92",
+   "n": "Karaokê Estrela Cadente",
+   "e": "🎤",
+   "x": 14625,
+   "y": 14175,
+   "d": "Karaokê que abre às 20h.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s93",
+   "n": "Biblioteca Municipal",
+   "e": "📚",
+   "x": 21825,
+   "y": 6075,
+   "d": "Biblioteca pública, com acervo de jornais antigos.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s94",
+   "n": "Feira Livre de Quinta",
+   "e": "🍎",
+   "x": 12825,
+   "y": 6075,
+   "d": "Feira de rua às quintas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s95",
+   "n": "Banca do Seu Jorge",
+   "e": "🗞️",
+   "x": 22725,
+   "y": 11475,
+   "d": "Banca de jornal e revistas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s96",
+   "n": "Loja de Ferragens Parafuso",
+   "e": "🔩",
+   "x": 14175,
+   "y": 11925,
+   "d": "Ferragens e ferramentas.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s97",
+   "n": "Doceria Açúcar Mascavo",
+   "e": "🧁",
+   "x": 15075,
+   "y": 11025,
+   "d": "Doceria.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s98",
+   "n": "Restaurante da Neide",
+   "e": "🍛",
+   "x": 22275,
+   "y": 6525,
+   "d": "Prato feito barato.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s99",
+   "n": "Hamburgueria Brasa",
+   "e": "🍔",
+   "x": 16875,
+   "y": 13275,
+   "d": "Hamburgueria.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s100",
+   "n": "Conveniência 24h",
+   "e": "🏪",
+   "x": 18675,
+   "y": 13275,
+   "d": "Loja de conveniência 24h.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s101",
+   "n": "Supermercado Preço Bom",
+   "e": "🛒",
+   "x": 11475,
+   "y": 8325,
+   "d": "Supermercado grande.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s102",
+   "n": "Loja de Celulares Conecta",
+   "e": "📱",
+   "x": 22725,
+   "y": 9675,
+   "d": "Assistência técnica.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s103",
+   "n": "Academia Força Total",
+   "e": "🏋️",
+   "x": 18225,
+   "y": 11475,
+   "d": "Academia.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s104",
+   "n": "Igreja do Rosário",
+   "e": "⛪",
+   "x": 15525,
+   "y": 13275,
+   "d": "Igreja.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s105",
+   "n": "Bazar Tudo a 10",
+   "e": "🛍️",
+   "x": 5640,
+   "y": 10710,
+   "d": "Bazar da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s106",
+   "n": "Farmácia da Vila",
+   "e": "💊",
+   "x": 6720,
+   "y": 11070,
+   "d": "Farmácia da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s107",
+   "n": "Borracharia do Tião",
+   "e": "🔧",
+   "x": 4920,
+   "y": 9990,
+   "d": "Borracharia na beira da rodovia.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s108",
+   "n": "Salão da Rose",
+   "e": "💇",
+   "x": 4200,
+   "y": 11430,
+   "d": "Salão de beleza da vila.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "s109",
+   "n": "Adega do Bigode",
+   "e": "🍺",
+   "x": 5640,
+   "y": 9990,
+   "d": "Adega e tabacaria.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  }
+ ]
+}
