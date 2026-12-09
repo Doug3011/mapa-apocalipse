@@ -1,16 +1,6 @@
 {
- "atualizado": "2026-12-09T05:34:04.450Z",
+ "atualizado": "2026-12-09T05:51:58.807Z",
  "locais": [
-  {
-   "id": "garagem",
-   "n": "Garagem da Lia",
-   "e": "🏠",
-   "x": 3525,
-   "y": 11250,
-   "d": "Garagem precária na ponta da saída da cidade, a uns 5 km do hospital.",
-   "c": "#4f8ff7",
-   "cat": "Lugares conhecidos"
-  },
   {
    "id": "penta0",
    "n": "Santa Casa",
@@ -393,7 +383,7 @@
   },
   {
    "id": "g33",
-   "n": "Lanchonete do Zé",
+   "n": "haburgão do seu jão",
    "e": "🍔",
    "x": 6450,
    "y": 10425,
@@ -763,8 +753,8 @@
   },
   {
    "id": "s85",
-   "n": "Shopping Galeria Leste",
-   "e": "🛍️",
+   "n": "praça das palmeiras",
+   "e": "🌴",
    "x": 15525,
    "y": 10125,
    "d": "Shopping pequeno, metade das lojas fechadas.",
