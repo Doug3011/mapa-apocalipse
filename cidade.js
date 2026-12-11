@@ -277,6 +277,86 @@ flush("tent",{fill:"#5a2a3a",opacity:".75"},gScene);flush("tentS",{fill:"#8a7a6a
 flush("tarp",{fill:"#2e3a56",opacity:".9"},gScene);flush("deadtree",{fill:"#2c2420"},gScene);
 flush("rubK",{fill:"#4a4246"},gScene);
 
+// ---------- aeroporto (sul da cidade) — parte acrescentada depois ----------
+// Usa um sorteio PRÓPRIO (aseed) para não mudar nada do resto da cidade, que depende de rnd().
+// Fica abaixo do fim da Av. do Mercado (x 17550), ligado a ela por uma via de acesso.
+const AERO={x0:15300,y0:16000,x1:20700,y1:17450},AERO_LUZES=[];
+(function(){const A=AERO;let aseed=4417021;
+  const ar=()=>{aseed=(aseed*1664525+1013904223)>>>0;return aseed/4294967296;},arr=(a,b)=>a+ar()*(b-a),apick=v=>v[Math.floor(ar()*v.length)];
+  // construção do aeroporto (mesma estrutura de bld(), mas com o sorteio próprio)
+  function abld(x,y,w,h,cls,hgt,st){const b={x,y,w,h,cls,hgt,st:st||0,aero:true};
+    if(b.st===2){b.cw=w*arr(.35,.6);b.ch=h*arr(.35,.6);b.cc=Math.floor(ar()*4);}
+    if(b.st===1){b.k=[ar(),ar(),ar()];}
+    if(b.st===3){b.rb=[];for(let i=0;i<7;i++)b.rb.push([x+w*arr(0,1),y+h*arr(0,1)]);}
+    B.push(b);return b;}
+  const g=el("g",{id:"aeroporto"},gScene);
+  // terreno gramado dentro da cerca
+  addR("aGrama",A.x0,A.y0,A.x1-A.x0,A.y1-A.y0);
+  // via de acesso: continua a Av. do Mercado (termina em y 15750) até o portão e o estacionamento
+  addL("aVia",17550,15750,17550,16450);
+  // estacionamento com vagas
+  addR("aLot",16850,16080,1400,340);
+  for(let x=16900;x<18200;x+=70){if(Math.abs(x-17550)<90)continue;addL("aVaga",x,16100,x,16220);addL("aVaga",x,16280,x,16400);}
+  // pátio das aeronaves, pista de taxiamento e ligações até a pista
+  addR("aPatio",16300,16700,4320,200);addR("aPatio",19260,16540,1380,160); // pátio também na frente dos hangares
+  addR("aTaxi",15900,16990,4500,80);
+  for(const x of [16450,18050,19650])addR("aTaxi",x-45,16880,90,290);
+  // pista de pouso e decolagem
+  const PX0=16000,PX1=20000,PY0=17150,PY1=17330;
+  addR("aPista",PX0,PY0,PX1-PX0,PY1-PY0);
+  addL("aBorda",PX0+20,PY0+18,PX1-20,PY0+18);addL("aBorda",PX0+20,PY1-18,PX1-20,PY1-18);
+  addL("aEixo",PX0+420,(PY0+PY1)/2,PX1-420,(PY0+PY1)/2);
+  for(const x0 of [PX0+40,PX1-40-260])for(let i=0;i<6;i++)addR("aFaixa",x0,PY0+30+i*21,260,11);
+  // destruição da pista: rachaduras, buracos e entulho
+  for(let i=0;i<9;i++){const x=arr(PX0+300,PX1-300);let d="M"+R(x)+" "+PY0;let cx=x;for(let y=PY0+30;y<=PY1;y+=30){cx+=arr(-28,28);d+="L"+R(cx)+" "+y;}push("aRacha",d);}
+  for(let i=0;i<5;i++){const x=arr(PX0+500,PX1-500),y=arr(PY0+40,PY1-40),r=arr(28,55);addC("aBuraco",x,y,r);addC("aBuracoIn",x+r*.12,y+r*.12,r*.55);}
+  for(let i=0;i<40;i++){const x=arr(16300,20000),y=apick([arr(16700,16900),arr(PY0,PY1)]),s=arr(10,24);addP("aEntulho",[[x,y],[x+s,y+arr(-5,5)],[x+s*.5,y-s*.7]]);}
+  // cerca em volta, com trechos derrubados (aberturas) e o portão na via de acesso
+  // cada lado: [horizontal?, coordenada fixa, início, fim, aberturas [de, até]]
+  const lados=[[true,A.y0,A.x0,A.x1,[[17470,17630]]],            // cima: portão da via de acesso
+               [true,A.y1,A.x0,A.x1,[[15900,16150],[19300,19480]]],// baixo: cerca derrubada
+               [false,A.x0,A.y0,A.y1,[[16900,17050]]],             // esquerda
+               [false,A.x1,A.y0,A.y1,[[16480,16620]]]];            // direita
+  for(const [horiz,fixo,ini,fim,abre] of lados){let a=ini;
+    for(const [p,q] of abre.concat([[fim,fim]])){if(p>a){if(horiz)addL("aCerca",a,fixo,p,fixo);else addL("aCerca",fixo,a,fixo,p);}a=q;}}
+  // pedaços de cerca caídos perto das aberturas
+  for(const [x,y,ang] of [[15960,17500,.5],[19330,17510,-.4],[20760,16520,1.2],[15240,16950,1.9]]){addL("aCercaCaida",x,y,x+150*Math.cos(ang),y+150*Math.sin(ang));}
+  // portão (guarita) ao lado da entrada
+  abld(17660,15930,90,70,"k4",28,1);
+  // terminal de passageiros com as passarelas para o pátio
+  abld(16500,16480,1420,220,"k1",55,0);abld(17940,16480,660,220,"k1",55,2); // bloco inteiro + ala parcialmente desabada
+  for(const x of [16800,17350,17900,18350])abld(x,16700,60,90,"k2",22,0);
+  // torre de controle
+  abld(19000,16470,110,110,"k2",160,0);
+  // hangares (um parcialmente desabado e um em escombros)
+  abld(19300,16220,380,320,"w3",70,0);
+  abld(19780,16220,380,320,"w3",70,2);
+  abld(20260,16220,360,320,"w2",65,3);
+  // carros parados no estacionamento (alguns queimados) e na via de acesso
+  for(let i=0;i<38;i++){const top=ar()<.5;const x=16880+arr(0,1300);if(Math.abs(x+26-17550)<100)continue;
+    abld(x,top?16110+arr(0,80):16290+arr(0,80),52,26,apick(["c1","c2","c3","c4","s2","j1","j2"]),12,ar()<.2?3:0);}
+  for(const y of [15840,16010])abld(17500+arr(-20,20),y,26,52,apick(["s2","j1","c2"]),12,0);
+  // entulho em volta do terminal e do hangar caído
+  for(let i=0;i<24;i++){const [bx,by,bw,bh]=apick([[16500,16420,2100,60],[19780,16540,380,120],[20260,16540,360,120]]);const x=bx+arr(0,bw),y=by+arr(0,bh),s=arr(10,26);addP("aEntulho",[[x,y],[x+s,y+arr(-6,6)],[x+s*.4,y-s*.8]]);}
+  // poucas luzes (desenhadas junto com as outras, no fim)
+  AERO_LUZES.push([17550,16020,110,"luz"],[19055,16525,160,"luzFria"],[17550,16600,130,"luz"]);
+  flush("aGrama",{fill:"#1b2118",opacity:".8"},g);
+  flush("aVia",{fill:"none",stroke:"#382f52","stroke-width":120,"stroke-linecap":"round"},g);
+  addL("aViaDash",17550,15750,17550,16080);flush("aViaDash",{fill:"none",stroke:"#c9963a","stroke-width":9,"stroke-dasharray":"75 90",opacity:".45"},g);
+  flush("aLot",{fill:"#26212c"},g);flush("aVaga",{stroke:"#4a4458","stroke-width":6},g);
+  flush("aPatio",{fill:"#2a2533"},g);flush("aTaxi",{fill:"#2c2738"},g);
+  flush("aPista",{fill:"#2e2a38",stroke:"#120d1a","stroke-width":14},g);
+  flush("aBorda",{stroke:"#d8d0c0","stroke-width":8,opacity:".45"},g);
+  flush("aEixo",{stroke:"#d8d0c0","stroke-width":10,"stroke-dasharray":"110 90",opacity:".5"},g);
+  flush("aFaixa",{fill:"#d8d0c0",opacity:".5"},g);
+  for(const [x,rot] of [[PX0+380,90],[PX1-380,-90]])el("text",{x,y:(PY0+PY1)/2+30,"font-size":90,"text-anchor":"middle","font-weight":"900",fill:"#d8d0c0",opacity:".45",transform:"rotate("+rot+" "+x+" "+(PY0+PY1)/2+")"},g).textContent=rot>0?"09":"27";
+  flush("aRacha",{fill:"none",stroke:"#0a0610","stroke-width":7,"stroke-linejoin":"bevel"},g);
+  flush("aBuraco",{fill:"#141016",stroke:"#4a4048","stroke-width":12},g);flush("aBuracoIn",{fill:"#0a080c"},g);
+  flush("aCerca",{fill:"none",stroke:"#5a5262","stroke-width":12,"stroke-dasharray":"30 30"},g);
+  flush("aCercaCaida",{fill:"none",stroke:"#5a5262","stroke-width":10,"stroke-dasharray":"20 16",opacity:".8"},g);
+  flush("aEntulho",{fill:"#4a4246"},g);
+})();
+
 // ---------- desenhar construções em 2D ----------
 function roofPts(b,x,y){const {w,h}=b;if(b.st!==2)return [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
   const cw=b.cw,ch=b.ch;switch(b.cc){
@@ -287,7 +367,9 @@ function roofPts(b,x,y){const {w,h}=b;if(b.st!==2)return [[x,y],[x+w,y],[x+w,y+h
 function rubbleAt(c,x,y,w,h,n){for(let i=0;i<n;i++){const px=x+rr(0,w),py=y+rr(0,h),s=rr(8,26);addP(c,[[px,py],[px+s,py+rr(-6,6)],[px+s*.4,py-s*.8]]);}}
 function crackD(b,x,y){const k=b.k;return "M"+R(x+b.w*k[0])+" "+R(y)+"L"+R(x+b.w*(.2+k[1]*.6))+" "+R(y+b.h*.4)+"L"+R(x+b.w*k[2])+" "+R(y+b.h*.65)+"L"+R(x+b.w*(.3+k[0]*.4))+" "+R(y+b.h);}
 function corner(b,x,y){const cw=b.cw,ch=b.ch;return b.cc===0?[x,y,cw,ch]:b.cc===1?[x+b.w-cw,y,cw,ch]:b.cc===2?[x+b.w-cw,y+b.h-ch,cw,ch]:[x,y+b.h-ch,cw,ch];}
+let seedAero=null; // o entulho do aeroporto não pode gastar o sorteio do resto da cidade
 for(const b of B){
+  if(b.aero&&seedAero===null)seedAero=seed;
   if(b.st===3){addP("rub",b.rb.map(p=>p));rubbleAt("rub2",b.x,b.y,b.w,b.h,4);continue;}
   const off=Math.min(8+b.hgt*.14,48);
   addP("sh",roofPts(b,b.x+off,b.y+off));
@@ -296,6 +378,7 @@ for(const b of B){
   if(b.st===1)push("crack",crackD(b,b.x,b.y));
   if(b.st===2){const c=corner(b,b.x,b.y);rubbleAt("rub2",c[0],c[1],c[2],c[3],5);}
 }
+if(seedAero!==null)seed=seedAero;
 flush("sh",{fill:"#07050b",opacity:".6"},gB2);
 for(const c in PAL)flush("R"+c,{fill:PAL[c]},gB2);
 flush("roofT",{fill:"none",stroke:"#8a78b0","stroke-width":6,opacity:".35"},gB2);
@@ -303,6 +386,12 @@ flush("rub",{fill:"#3a3238"},gB2);flush("rub2",{fill:"#5a5058"},gB2);
 flush("crack",{fill:"none",stroke:"#0a0610","stroke-width":7,"stroke-linejoin":"bevel"},gB2);
 // domo central do complexo A (por cima do telhado)
 (function(){addC("kDomeTop",16650,10240,165);flush("kDomeTop",{fill:"#2a2050",stroke:"#9a8ad0","stroke-width":10},gB2);addC("kDomeIn",16650,10240,95);flush("kDomeIn",{fill:"#5a48a0",opacity:".8"},gB2);})();
+// aeroporto: nervuras do telhado do hangar inteiro e cabine da torre (por cima do telhado)
+(function(){const g=el("g",{id:"aeroporto-topo"},gB2);for(let x=19340;x<19680;x+=48)addL("aNerv",x,16230,x,16530);
+  addR("aClaraboia",16600,16540,1220,40);for(let x=16640;x<17800;x+=120)addL("aTelhado",x,16500,x,16680);
+  flush("aNerv",{stroke:"#3a4046","stroke-width":8,opacity:".8"},g);
+  flush("aTelhado",{stroke:"#3a3050","stroke-width":6,opacity:".7"},g);flush("aClaraboia",{fill:"#3a4a6a",stroke:"#1a1428","stroke-width":6,opacity:".8"},g);
+  addC("aCabine",19055,16525,62);flush("aCabine",{fill:"#2a3a4a",stroke:"#9ab0d0","stroke-width":8},g);})();
 
 // ---------- 3D (gerado só quando ligar a vista inclinada) ----------
 const TILT=0.62;
@@ -363,6 +452,7 @@ flush("fire",{fill:"#ff8a2a"},gScene);
 // ---------- luzes (postes, vitrines, bases) ----------
 for(const sg of avSegs){const L=Math.hypot(sg[2]-sg[0],sg[3]-sg[1]);for(let d=200;d<L;d+=600){if(rnd()<.35)continue;const t=d/L;const x=sg[0]+(sg[2]-sg[0])*t,y=sg[1]+(sg[3]-sg[1])*t;const horiz=sg[1]===sg[3];lamp(horiz?x:x+70,horiz?y+70:y,90,"luz");}}
 for(const f of shopFronts){if(rnd()<.5)lamp(f[0]+rr(40,f[2]-40),f[1]+20,70,"luz");}
+for(const l of AERO_LUZES)lights.push(l); // luzes do aeroporto (no fim, para não mudar a ordem das outras)
 const LG={luz:[],luzFria:[],fogo:[]};
 for(const l of lights)(LG[l[3]]||LG.luz).push(l);
 for(const t in LG){const g=el("g",{class:"luzes"},gLights);for(const l of LG[t]){el("circle",{cx:R(l[0]),cy:R(l[1]),r:R(l[2]),fill:"url(#"+t+")"},g);addC("dot"+t,l[0],l[1],t==="fogo"?10:7);}

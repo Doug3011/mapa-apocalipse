@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09T05:51:58.807Z",
+ "atualizado": "2026-12-11T05:20:54.756Z",
  "locais": [
   {
    "id": "penta0",
@@ -998,6 +998,16 @@
    "x": 5640,
    "y": 9990,
    "d": "Adega e tabacaria.",
+   "c": "#7a7088",
+   "cat": "Pontos da cidade"
+  },
+  {
+   "id": "aeroporto",
+   "n": "Aeroporto",
+   "e": "✈️",
+   "x": 17550,
+   "y": 16590,
+   "d": "Grande área aberta ao sul da cidade, com pista de pouso e decolagem, terminal de passageiros e hangares.",
    "c": "#7a7088",
    "cat": "Pontos da cidade"
   }
